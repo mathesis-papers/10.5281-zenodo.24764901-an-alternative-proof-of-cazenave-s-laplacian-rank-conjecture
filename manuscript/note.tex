@@ -1,0 +1,234 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={An alternative proof of Cazenave's Laplacian--rank conjecture},
+  pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Spectral graph theory; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{An alternative proof of Cazenave's Laplacian--rank conjecture}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{1 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Conjecture~5 (\#239534) in \S7 of Cazenave's
+\emph{Lemmas and Conjectures in Spectral Graph Theory} (arXiv:2611.03879v1)
+asserts that the second largest Laplacian eigenvalue plus the real adjacency
+rank is at most twice the edge count in a connected simple graph on at least
+two vertices. The conjecture follows from Zhang and Li's earlier tree bound
+and elementary trace and rank estimates. Chen gives an explicit proof using
+a complement bound for non-trees and cuts for trees. Our proof uses the trace
+bound for non-trees and reduces the tree case to full-rank trees, showing that
+equality holds only for the single edge, triangle and four-vertex path. For arbitrary
+simple graphs the only failures are matchings with at least two edges, with or without
+isolated vertices.
+\end{abstract}
+
+\section{The inequality}
+Cazenave states the inequality in \cite[\S7, Conjecture~5]{cazenave} and lists
+$K_2$, $K_3$ and $P_4$ as equality examples. The formula appears as entry
+\#239534 in the Duhamel--Cazenave corpus \cite[\texttt{open.txt}]{corpus}.
+We show that these are the only equality cases. Write $A$ for the adjacency
+matrix, $D$ for the degree matrix, and $L=D-A$ for the ordinary Laplacian.
+Let $\mu_1\ge\cdots\ge\mu_n$ be the eigenvalues of $L$, counted with
+multiplicity, and let $r$ be the rank of $A$ over $\mathbb R$.
+
+\begin{theorem}\label{thm:main}
+If $G$ is a connected simple undirected graph on $n\ge2$ vertices with $m$
+edges, then $\mu_2+r\le 2m$. Equality holds if and only if $G$ is isomorphic
+to $K_2$, $K_3$ or $P_4$.
+\end{theorem}
+
+\paragraph{An internal bridge.}
+The Laplacian energy on a graph $H$ is
+$x^TL(H)x=\sum_{uv\in E(H)}(x_u-x_v)^2$. If $H$ has $q$ vertices, adding
+all missing edges bounds this energy by
+\[
+ q\|x\|^2-\Bigl(\sum_{v\in V(H)}x_v\Bigr)^2.
+\]
+Thus $\mu_1(H)\le q$. If $q\ge2$ and the complement of $H$ is connected,
+then $\mu_1(H)<q$: equality for a nonzero vector would require both a zero
+sum and equal coordinates along every complement edge, making the vector zero.
+In particular, a tree on $q\ge3$ vertices has $\mu_1<q$ unless it is a star.
+Indeed, a disconnected complement gives a nontrivial partition with every
+cross edge present in the tree. Both parts cannot have size at least two,
+since that gives a four-cycle. A singleton part forces the tree to be a star.
+
+If deleting a bridge $ab$ from $G$ gives components $H_1,H_2$, then
+\begin{equation}\label{eq:bridge}
+ \mu_2(G)\le\max\{\mu_1(H_1),\mu_1(H_2)\}.
+\end{equation}
+Choose a nonzero vector $x$ in the span of two orthogonal eigenvectors for the
+top two eigenvalues of $L(G)$ with $x_a=x_b$. Such a vector exists because
+the condition imposes at most one linear constraint. Its energy is at least
+$\mu_2(G)\|x\|^2$ and is unchanged by deleting $ab$. Each component contributes
+at most its largest eigenvalue times the squared norm of the restriction,
+giving \eqref{eq:bridge}. This is also a case of Laplacian interlacing under
+edge deletion \cite[Theorem~4.1]{gms}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The energy formula gives $\mu_i\ge0$, and $\operatorname{tr}L=2m$ gives
+$\mu_2\le m$. The kernel consists of constant vectors since $G$ is connected;
+in particular, $\mu_2<m$ if $n\ge4$, because then $\mu_3>0$.
+If $m\ge n$, the chain $\mu_2+r\le m+n\le 2m$ proves the bound.
+Equality requires $m=n$ and $\mu_2=m$, which force $n=3$ and $G=K_3$.
+
+Otherwise $G$ is a tree and $m=n-1$. If $r\le n-1$, then
+$\mu_2+r\le m+(n-1)=2m$. This is strict for $n\ge4$, and also for $P_3$
+since $\mu_2(P_3)=1<2=m$. At order two the sole graph is $K_2$, with spectrum
+$2,0$ and $r=2$.
+
+Suppose the tree has $r=n$ and $n\ge3$. Its order is even: on the two
+bipartition classes the adjacency matrix has diagonal blocks zero and
+off-diagonal blocks $B,B^T$. Invertibility requires $B$ to be square, since
+the larger class otherwise contributes a nonzero kernel vector. No two leaves
+have the same neighbour, since they would have identical adjacency rows.
+Thus the tree is not a star, and it has a path of length three (a tree of
+diameter at most two is a star). The middle edge of that path is a bridge
+whose deletion gives two trees of orders at least two. By \eqref{eq:bridge}
+and the order bound, $\mu_2\le n-2$, as required.
+
+If $n\ge6$ and both component orders are less than $n-2$, the bound is
+strict. Otherwise the larger side has $q=n-2\ge4$ vertices. It cannot be a
+star: at most one of its leaves is an endpoint of the deleted edge, so at
+least $q-2\ge2$ leaves would still share a neighbour in $G$. Its largest
+Laplacian eigenvalue is therefore strictly less than $q$. The other side
+has order two and contributes at most $2<q$. This again makes the bound
+strict. The only remaining full-rank tree is $P_4$, since the other
+four-vertex tree is a star. The adjacency determinant of $P_4$ is $1$ and
+its Laplacian characteristic polynomial is $t(t-2)(t^2-4t+2)$, giving
+$r=4$ and $\mu_2=2$. Finally, $K_3$ has $r=3$ and Laplacian spectrum $3,3,0$.
+These values verify equality in all three cases.
+\end{proof}
+
+\paragraph{Relation to earlier bounds.}
+Zhang and Li's stronger tree estimate $\mu_2\le\lceil n/2\rceil$,
+restated and attributed in \cite[Theorem~4.1, equation (40)]{zhang},
+also gives $\mu_2\le n-2$ for even $n\ge4$, strictly for $n\ge6$.
+Combined with the trace and rank argument and the small cases, that estimate
+already implies the inequality and the equality classification.
+Chen \cite[\S4.7(3), Appendix S10(4)]{chen} also proves the posed
+inequality, using a complement estimate for nontrees and a star or
+internal-bridge split for trees.
+
+\begin{corollary}[The tree form in Conjecture~5]\label{cor:matching}
+For a tree $T$ on $n\ge2$ vertices with matching number $\nu$,
+$2\nu+\mu_2(T)\le 2n-2$, with equality exactly for $K_2$ and $P_4$.
+\end{corollary}
+\begin{proof}
+In the determinant expansion of $tI-A(T)$ the only permutations with
+nonzero contributions are products of fixed points and disjoint
+edge transpositions: a longer cycle would give a cycle in the tree.
+The coefficient of $t^{n-2j}$ is $(-1)^j$ times the number of
+$j$-edge matchings. The multiplicity of zero is therefore $n-2\nu$,
+so the adjacency rank is $2\nu$. Apply Theorem~\ref{thm:main} with $m=n-1$.
+\end{proof}
+
+\begin{corollary}[A rank-free bound]\label{cor:ord}
+For a finite connected simple graph on $n\ge2$ vertices with $m$ edges,
+$\mu_2+n\le2m$. Equality holds exactly for $K_2,K_3,P_3,P_4$.
+\end{corollary}
+\begin{proof}
+For $m\ge n$, use $\mu_2\le m$ as above; equality forces $K_3$.
+For trees, $K_2$ and $P_3$ give equality by their spectra. For $n\ge4$,
+stars have $\mu_2=1$, and nonstars obey $\mu_2\le n-2$ by deleting an
+internal bridge. For $n\ge6$ the Zhang--Li bound makes this strict.
+At order five the internal bridge splits a nonstar into $P_3$ and $K_2$.
+Equality in the bridge bound would require a top eigenvector of the deleted
+graph with equal bridge-end coordinates. Such a vector vanishes on $K_2$
+and is a multiple of $(1,-2,1)$ on $P_3$, so no nonzero one qualifies.
+At order four the nonstar $P_4$ gives equality.
+\end{proof}
+
+\section{Without connectedness}
+
+\begin{corollary}\label{cor:disconnected}
+For a finite simple graph $G$ on $n\ge2$ vertices, $\mu_2(G)+r\le 2m$
+fails exactly when the edges of $G$ form a matching of size at least two.
+Equality holds exactly when (i) there is at most one edge; (ii) one component
+is $K_3$ or $P_4$ and every other nontrivial component is $K_2$; or (iii) one
+component is $P_3$, at least one is $K_2$, and there are no other nontrivial
+components. Isolated vertices are allowed in all three cases.
+\end{corollary}
+\begin{proof}
+For a component $H$ of order $q$ put $d(H)=2|E(H)|-\operatorname{rank}A(H)$.
+These quantities sum to $2m-r$ and vanish for isolates and single edges.
+For $q\ge3$, $d(H)\ge q-2$ by connectedness and the rank bound. For
+$q=3$ the only choices are $P_3$ and $K_3$, of deficits $2$ and $3$.
+Thus $d(H)\ge2$ for $q\ge3$, with $d(H)=2$ only for $P_3$ and $P_4$
+(at $q=4$, equality requires a full-rank tree).
+Also $\mu_1(H)<d(H)+2$: the order bound gives $\mu_1(H)\le q\le d(H)+2$,
+and equality would require a full-rank tree with $\mu_1=q$, hence a star,
+which has adjacency rank two.
+
+If $G$ has no component of order at least three, then $2m-r=0$,
+whereas $\mu_2=2$ for at least two edges and $\mu_2=0$ otherwise.
+In the remaining case, if $\mu_2(G)=\mu_2(H)$ for some component of order
+at least two, Theorem~\ref{thm:main} bounds it by $d(H)$. Equality with
+the total deficit requires $H=K_3$ or $P_4$ and all other deficits zero;
+$H=K_2$ would give $\mu_2=0$ and cannot give equality here. Otherwise,
+the two largest eigenvalues come from the maxima of distinct nontrivial
+components. If both components have order at least three, the preceding
+strict bound for either component and the other deficit of at least two
+give $\mu_2(G)<2m-r$. If one is $K_2$, then $\mu_2(G)\le2\le2m-r$;
+equality forces exactly one component of deficit two. Conversely, adjoining
+single-edge components to $K_3$ or $P_4$ preserves their second eigenvalues
+($3$ or $2$), and adjoining at least one to $P_3$ raises its second
+eigenvalue from $1$ to $2$. Isolates add only zeros. These are all the
+listed equality cases.
+\end{proof}
+
+\paragraph{Related source statement.}
+The separate lower bound in Conjecture~6(ii) of \cite[\S7]{cazenave} is
+established in Kramer's Theorem~1 \cite{kramer}, with equality exactly for stars
+of order at least three; $K_2$ gives $0>-3$.
+
+\paragraph{Coverage.}
+The Lean declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/0d473033b41ebc4d26a823f20744e4376a55e58e/D5/S3/Combinatorics/SpectralGraph/CazenaveLaplacianRankBound.lean\#L340}{\texttt{CazenaveLaplacianRankBound.result}}
+proves the inequality for every finite connected simple graph of order at
+least two, using real rank and the decreasing Laplacian spectrum. The equality
+cases, the matching form, the rank-free bound and the disconnected classification
+have written proofs.
+The accompanying integer-arithmetic check covers all labeled simple graphs on
+two through six vertices.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{cazenave} T.~Cazenave,
+\emph{Lemmas and Conjectures in Spectral Graph Theory},
+\href{https://arxiv.org/html/2611.03879v1\#Thmconjecture5}{arXiv:2611.03879v1}, 2026.
+\bibitem{corpus} E.~Duhamel and T.~Cazenave,
+\emph{Spectral Graph Theory Conjecture Generation}, AAAI Workshop on AI for Research,
+2026. \href{https://www.lamsade.dauphine.fr/~cazenave/papers/Conjectures.zip}{Conjecture corpus}.
+\bibitem{gms} R.~Grone, R.~Merris and V.~S.~Sunder,
+\emph{The Laplacian spectrum of a graph}, SIAM J. Matrix Anal. Appl.
+\textbf{11} (1990), 218--238.
+\href{https://doi.org/10.1137/0611016}{doi:10.1137/0611016}.
+\bibitem{zhang} X.-D.~Zhang, \emph{The Laplacian eigenvalues of graphs: a survey},
+\href{https://arxiv.org/abs/1111.2897v1}{arXiv:1111.2897v1}, 2011.
+\bibitem{chen} Y.~Chen, \emph{QUARTZ: Verifiable Quotient-Anchored Latent Latching
+and Zero-Gradient Weight Compilation via Lax-Homomorphic Duality}, v1.1.0,
+\href{https://doi.org/10.5281/zenodo.24684207}{doi:10.5281/zenodo.24684207}, 2026.
+\bibitem{kramer} A.~M.~Kramer, \emph{A proof of a conjecture of Cazenave on graph
+eigenvalues}, \href{https://hexagonmath.org/abs/2611.00232v1}{Hexagon 2611.00232v1}, 2026.
+\end{thebibliography}
+
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{document}
