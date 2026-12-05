@@ -5,13 +5,15 @@
 Conjecture 5 (#239534) in §7 of Cazenave's Lemmas and Conjectures in Spectral Graph Theory (arXiv:2611.03879v1) asserts that the second largest Laplacian eigenvalue plus the real adjacency rank is at most twice the edge count in a connected simple graph on at least two vertices. The conjecture follows from Zhang and Li's earlier tree bound and elementary trace and rank estimates. Chen gives an explicit proof using a complement bound for non-trees and cuts for trees. Our proof uses the trace bound for non-trees and reduces the tree case to full-rank trees, showing that equality holds only for the single edge, triangle and four-vertex path. For arbitrary simple graphs the only failures are matchings with at least two edges, with or without isolated vertices.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.24764902](https://doi.org/10.5281/zenodo.24764902)
+- Concept DOI: [https://doi.org/10.5281/zenodo.24764901](https://doi.org/10.5281/zenodo.24764901)
 - License: CC-BY-4.0
 - Version: 3
 - Mathesis record: [cazenave-laplacian-rank](https://mathesis-omega-research.apps.chrono-ai.fun/papers/cazenave-laplacian-rank?version=3)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). An alternative proof of Cazenave's Laplacian–rank conjecture. Mathesis, version 3. https://mathesis-omega-research.apps.chrono-ai.fun/papers/cazenave-laplacian-rank?version=3
+Haobo Ma, Wenlin Zhang (2026). An alternative proof of Cazenave's Laplacian–rank conjecture. Mathesis, version 3. https://doi.org/10.5281/zenodo.24764902
 
 ## Statement progress
 
